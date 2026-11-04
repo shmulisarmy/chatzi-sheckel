@@ -1,5 +1,6 @@
 import type {Config} from 'tailwindcss';
 import { fontFamily } from 'tailwindcss/defaultTheme';
+import plugin from 'tailwindcss/plugin';
 
 export default {
   darkMode: ['class'],
@@ -111,15 +112,15 @@ export default {
   plugins: [
     require('tailwindcss-animate'),
     require('@tailwindcss/container-queries'),
-    function ({ matchUtilities, theme }) {
+    plugin(function ({ matchUtilities, theme }) {
       matchUtilities(
         {
-          'text-shadow': (value) => ({
+          'text-shadow': (value: string) => ({
             textShadow: value,
           }),
         },
         { values: theme('textShadow') }
       );
-    },
+    }),
   ],
 } satisfies Config;

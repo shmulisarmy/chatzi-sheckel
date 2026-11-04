@@ -23,7 +23,8 @@ export function HaskomohSection() {
     
     const haskomohImage = PlaceHolderImages.find(p => p.id === 'Haskomoh')
     return (
-        <div className="mb-12 scroll-mt-24 bg-background p-4 rounded-lg border">
+        <div className="haskomoh-section mb-12 scroll-mt-24" data-reveal>
+                            <p className="eyebrow mb-5">Rabbinical endorsements</p>
                             {haskomohImage && (
                                  <Image
                                     src={haskomohImage.imageUrl}

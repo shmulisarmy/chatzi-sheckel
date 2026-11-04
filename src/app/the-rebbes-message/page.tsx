@@ -1,26 +1,25 @@
 
 "use client";
 
-import React, { useEffect, useRef, useState } from 'react';
 import Header from '@/components/header';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ThumbedVideo } from '@/components/ThumbedVideo';
-
-
-
-
-
-
+import { ScrollEffects } from '@/components/page-components/scroll-effects';
 
 
 export default function RebbesMessagePage() {
   return (
     <>
       <Header />
-      <div className="animate-in fade-in duration-500">
-        <div className="bg-secondary/10 border-t border-border">
+      <ScrollEffects />
+      <div id="main-content" tabIndex={-1} className="inner-page">
+        <div className="site-width inner-page-heading" data-reveal>
+          <p className="eyebrow">Yud Zayin Av, 5751 · 1991</p>
+          <h1 className="display-heading">The Rebbe’s <em>message.</em></h1>
+        </div>
+        <div className="bg-background">
             <div className="container mx-auto max-w-4xl px-4 py-8 md:py-16">
-                 <div className="text-left space-y-8">
+                 <div className="inner-prose text-left space-y-8">
                         <div className="relative w-full overflow-hidden rounded-lg shadow-xl aspect-video">
                             <ThumbedVideo iframeSrc="https://drive.google.com/file/d/15-hHJ5IstaBmimqxM0Hdf2MjP_5tbac_/preview" thumbSrc={PlaceHolderImages.find(image => image.id === "rebbe-giving-dollar")?.imageUrl} />
                         </div>
@@ -31,7 +30,7 @@ export default function RebbesMessagePage() {
                         <p>When he presented this book to the Rebbe (and Rabbi Groner mentioned to the Rebbe that this is Rabbi Keller (son of Reb Yehuda Keller), author of the new book on the Beis Hamikdosh), The Rebbe gave him a dollar to give to charity, and told him:</p>
                     </div>
 
-                    <div className="bg-muted/50 rounded-lg p-6 my-8 border border-border bg-white">
+                    <div className="rebbe-conversation bg-muted/50 rounded-lg p-6 my-8 border border-border bg-white">
                         <div className="space-y-4 text-lg">
                             <div className="grid grid-cols-[auto,1fr] gap-x-4 items-baseline">
                                 <p className="font-bold text-right">The Rebbe:</p>

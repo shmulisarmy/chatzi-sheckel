@@ -19,7 +19,8 @@ const config = {
 
 if (on_client && config.using_design_comments) {
 window.addEventListener ("mouseover", (event) => {
-    const element: HTMLElement = event.target;
+    const element = event.target;
+    if (!(element instanceof HTMLElement)) return;
     const prev_border = element.style.border;
     element.setAttribute("prev_border", prev_border);
     element.style.border = "dashed 1px lightblue"; 
@@ -27,7 +28,8 @@ window.addEventListener ("mouseover", (event) => {
 
 
 window.addEventListener ("mouseout", (event) => {
-    const element: HTMLElement = event.target;  
-    element.style.border = element.getAttribute("prev_border");
+    const element = event.target;
+    if (!(element instanceof HTMLElement)) return;
+    element.style.border = element.getAttribute("prev_border") ?? "";
 })
 }

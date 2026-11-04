@@ -16,13 +16,13 @@ const navItems = [
   { name: "The Rebbe's Message", href: "/the-rebbes-message" },
   { name: "Sources", href: "/#sources" },
   { name: "FAQ", href: "/#faq" },
-  { name: "Questionnaire", href: "/#questionnaire" },
+  { name: "Ask a question", href: "/#questionnaire" },
 ];
 
 export function MainNav({ isDark }: { isDark: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = React.useState(false);
-  const productImage = PlaceHolderImages.find(p => p.id === '2-coins');
+  const productImage = PlaceHolderImages.find(p => p.id === 'product-image-new-1');
 
   const handleLinkClick = () => {
     setOpen(false);
@@ -39,7 +39,7 @@ export function MainNav({ isDark }: { isDark: boolean }) {
 
   return (
     <>
-      <nav className="hidden md:flex items-center space-x-2 text-sm font-medium">
+      <nav className="hidden xl:flex items-center space-x-2 text-sm font-medium">
         {desktopNavItems.map((item) => (
           <Button key={item.name} variant="ghost" asChild className={cn(
             'transition-colors font-semibold',
@@ -57,7 +57,7 @@ export function MainNav({ isDark }: { isDark: boolean }) {
       </nav>
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger asChild>
-          <Button variant="ghost" className="md:hidden" size="icon">
+          <Button variant="ghost" className="xl:hidden" size="icon">
             <Menu className="h-6 w-6" />
             <span className="sr-only">Open Menu</span>
           </Button>
@@ -84,7 +84,7 @@ export function MainNav({ isDark }: { isDark: boolean }) {
                 key={item.name}
                 href={item.href}
                 onClick={handleLinkClick}
-                className={cn('text-lg font-medium rounded-md px-3 py-2 transition-colors hover:bg-accent', 
+                className={cn('text-lg font-medium rounded-md px-3 py-2 transition-colors hover:bg-primary/10',
                   (pathname === item.href || (pathname ==='/' && item.href === '/')) ? 'bg-accent text-accent-foreground' : ''
                 )}
               >

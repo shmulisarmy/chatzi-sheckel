@@ -6,7 +6,7 @@ const quickLinks = [
   { name: "Sources", href: "/#sources" },
   { name: "Rabbi Keller", href: "/#rabbi-keller" },
   { name: "FAQ", href: "/#faq" },
-  { name: "Questionnaire", href: "/#questionnaire" },
+  { name: "Ask a question", href: "/#questionnaire" },
 ];
 
 const productFrontImage = PlaceHolderImages.find(
@@ -15,7 +15,7 @@ const productFrontImage = PlaceHolderImages.find(
 
 export default function Footer() {
   return (
-    <footer className="bg-secondary text-secondary-foreground">
+    <footer className="site-footer text-secondary-foreground">
       <div className="container mx-auto py-12 px-4 sm:px-6 lg:py-16 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-secondary-foreground/20">
             
