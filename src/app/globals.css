@@ -116,7 +116,7 @@ animations
 html { scroll-padding-top: 100px; }
 body { color: var(--shekel-ink); }
 .site-width { width: min(1280px, calc(100% - 96px)); margin-inline: auto; }
-.section-space { padding-block: 112px; }
+.section-space { padding-block: clamp(76px, 7vw, 104px); }
 .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .17em; line-height: 1.8; text-transform: uppercase; }
 .display-heading { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(38px, 4.4vw, 64px); font-weight: 500; letter-spacing: -.045em; line-height: 1.12; }
 .display-heading em { color: #2864c7; font-weight: 400; }
@@ -149,13 +149,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid #60a5fa; outline-offs
 .hero-copy h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(58px, 6.6vw, 96px); letter-spacing: -.055em; line-height: 1.02; font-weight: 500; }
 .hero-copy h1 em { color: #80b0ff; font-weight: 400; }
 .hero-subtitle { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(23px, 2.4vw, 34px); margin-top: 22px; color: #e0e6f2; }
-.hero-description { max-width: 365px; line-height: 1.8; font-size: 16px; color: #b7c2d8; margin-top: 22px; }
+.hero-description { text-wrap: balance; max-width: 365px; line-height: 1.8; font-size: 16px; color: #b7c2d8; margin-top: 22px; }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 22px; margin-top: 32px; }
 .hero-actions .text-link { color: #d0dbec; }
 .hero-object { min-width: 0; padding-top: 22px; }
 .hero-coin { transform: translate3d(0, var(--travel, 0px), 0); filter: drop-shadow(0 30px 28px #0008); }
 .hero-coin img { width: 100%; height: auto; }
-.coin-caption { display: flex; align-items: center; justify-content: space-between; margin-top: 50px; padding-inline: 15px; color: #dce2ec; }
+.coin-caption { display: flex; align-items: center; justify-content: space-between; margin-top: 32px; padding-inline: 15px; color: #dce2ec; }
 .coin-caption > span:first-child { font-family: Georgia, serif; font-size: 26px; }
 .coin-caption > span:last-child { padding-left: 22px; border-left: 1px solid #ffffff40; line-height: 1.65; font-size: 12px; }
 .hero-footnote { border-top: 1px solid #ffffff24; padding-block: 22px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #b8c4da; letter-spacing: .05em; }
@@ -175,7 +175,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #60a5fa; outline-offs
 .purpose-chapter p { color: #526078; font-size: 16px; line-height: 1.85; margin-top: 12px; }
 .purpose-chapter .text-link { margin-top: 15px; }
 .guidance-section { background: #edf1f7; }
-.guidance-heading { margin-bottom: 54px; }
+.guidance-heading { margin-bottom: 44px; }
 .guidance-heading .eyebrow { color: #245db8; margin-bottom: 18px; }
 .guidance-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
 .rabbi-heading { display: flex; align-items: center; gap: 24px; margin-bottom: 25px; }
@@ -196,7 +196,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #60a5fa; outline-offs
 .round-link { display: grid; place-items: center; flex-shrink: 0; border: 1px solid #aebbd0; border-radius: 50%; width: 48px; height: 48px; transition: background .2s; }
 .round-link:hover { background: #dce5f4; }
 .knowledge-section { background: white; }
-.knowledge-heading { margin-bottom: 60px; }
+.knowledge-heading { margin-bottom: 48px; }
 .knowledge-heading .eyebrow { color: #245db8; margin-bottom: 18px; }
 .knowledge-heading > p:last-child { margin-top: 20px; font-size: 17px; color: #526078; }
 .knowledge-layout { display: grid; grid-template-columns: minmax(0, 1fr) 350px; align-items: start; gap: 64px; }
@@ -207,7 +207,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #60a5fa; outline-offs
 .knowledge-card > :first-child { padding: 30px 0 22px; }
 .knowledge-card > :last-child { padding-left: 0; padding-right: 0; }
 .knowledge-card p, .knowledge-card li { color: #526078; line-height: 1.85; }
-.knowledge-card button { text-align: left; }
+.knowledge-card button { text-align: left; column-gap: 16px; }
 .knowledge-card [data-state='open'] > button { color: #245db8; }
 .knowledge-content #final-cta > div { padding: 28px; border-radius: 4px; background: #edf1f7; }
 .knowledge-content #final-cta > div > div { padding: 0; }
@@ -238,7 +238,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #60a5fa; outline-offs
   .hero-actions { gap: 14px; }
   .knowledge-layout { grid-template-columns: minmax(0,1fr) 300px; gap: 36px; }
   .guidance-grid { gap: 36px; }
-  .product-details { padding: 22px; }
+  .site-footer > .container { padding-inline: 32px; }
 }
 @media (max-width: 760px) {
   html { scroll-padding-top: 88px; }
@@ -252,21 +252,21 @@ a:focus-visible, button:focus-visible { outline: 3px solid #60a5fa; outline-offs
   .header-navigation { flex-direction: row-reverse; gap: 7px; }
   .header-order { border: none; padding: 8px; width: 44px; }
   .header-order > span { display: none; }
-  .hero-layout { grid-template-columns: 1fr; padding-block: 52px 32px; min-height: auto; gap: 24px; }
+  .hero-layout { grid-template-columns: 1fr; padding-block: 36px 26px; min-height: auto; gap: 24px; }
   .hero-copy h1 { font-size: clamp(56px, 12.5vw, 88px); }
-  .hero-copy .eyebrow { font-size: 9px; margin-bottom: 22px; }
+  .hero-copy .eyebrow { font-size: 10px; margin-bottom: 16px; }
   .hero-subtitle { font-size: 26px; margin-top: 19px; }
   .hero-description { font-size: 15px; max-width: 340px; margin-top: 18px; }
-  .hero-actions { gap: 20px; margin-top: 24px; }
+  .hero-actions { gap: 8px 16px; margin-top: 22px; }
   .hero-actions .action-link { padding-inline: 18px; }
   .hero-actions .text-link { font-size: 12px; gap: 8px; }
   .hero-landscape { inset: 25% -20% -5% 10%; opacity: .22; mask-image: linear-gradient(180deg, transparent, black 60%); }
-  .hero-object { max-width: 480px; width: 100%; margin: auto; padding: 0 16px; }
+  .hero-object { max-width: 480px; width: 100%; margin: auto; padding: 0; }
   .hero-coin img { max-height: 290px; object-fit: contain; }
-  .coin-caption { margin-top: 42px; padding: 0; }
+  .coin-caption { margin-top: 24px; padding: 0; }
   .coin-caption > span:first-child { font-size: 21px; }
-  .coin-caption > span:last-child { font-size: 10px; }
-  .hero-footnote { padding-block: 17px; font-size: 10px; }
+  .coin-caption > span:last-child { font-size: 11px; padding-left: 14px; }
+  .hero-footnote { padding-block: 14px; gap: 12px; font-size: 11px; }
   .hero-footnote > span { max-width: 125px; }
   .hero-footnote a { max-width: 145px; gap: 10px; }
   .purpose-layout, .guidance-grid, .knowledge-layout { grid-template-columns: 1fr; gap: 40px; }
@@ -280,7 +280,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #60a5fa; outline-offs
   .guidance-heading .eyebrow { font-size: 9px; }
   .rabbi-heading { gap: 17px; }
   .rabbi-heading h3, .rebbe-story h3 { font-size: 26px; }
-  .rabbi-heading .eyebrow { font-size: 8px; }
+  .rabbi-heading .eyebrow { font-size: 9px; letter-spacing: .1em; }
   .rabbi-portrait { width: 80px; height: 96px; }
   .knowledge-heading { margin-bottom: 36px; }
   .knowledge-layout { gap: 0; }
@@ -294,6 +294,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid #60a5fa; outline-offs
   .knowledge-card button.font-headline { font-size: 23px; }
   .knowledge-card [data-radix-collection-item] { font-size: 16px; }
   .site-footer > .container { padding: 52px 20px 28px; }
+}
+@media (max-width: 374px) {
+  .hero-actions .action-link { padding-inline: 12px; gap: 8px; font-size: 14px; }
+  .hero-actions .text-link { gap: 4px; }
+  .hero-actions { column-gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html.scroll-smooth { scroll-behavior: auto; }

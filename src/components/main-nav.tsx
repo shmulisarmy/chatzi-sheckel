@@ -22,6 +22,7 @@ const navItems = [
 export function MainNav({ isDark }: { isDark: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = React.useState(false);
+  const pendingSection = React.useRef<string | null>(null);
   const productImage = PlaceHolderImages.find(p => p.id === 'product-image-new-1');
 
   const handleLinkClick = () => {
@@ -62,7 +63,22 @@ export function MainNav({ isDark }: { isDark: boolean }) {
             <span className="sr-only">Open Menu</span>
           </Button>
         </SheetTrigger>
-        <SheetContent side="left" className="bg-background text-foreground">
+        <SheetContent
+          side="left"
+          className="bg-background text-foreground"
+          onCloseAutoFocus={(event) => {
+            // Wait for the sheet's scroll lock to release before positioning the section.
+            const id = pendingSection.current;
+            pendingSection.current = null;
+            if (!id) return;
+            event.preventDefault();
+            requestAnimationFrame(() => {
+              const section = document.getElementById(id);
+              section?.focus({ preventScroll: true });
+              section?.scrollIntoView();
+            });
+          }}
+        >
           <SheetHeader>
             <SheetTitle className="sr-only">Menu</SheetTitle>
           </SheetHeader>
@@ -83,7 +99,13 @@ export function MainNav({ isDark }: { isDark: boolean }) {
               <Link
                 key={item.name}
                 href={item.href}
-                onClick={handleLinkClick}
+                scroll={!(pathname === '/' && item.href.startsWith('/#'))}
+                onClick={() => {
+                  if (pathname === '/' && item.href.startsWith('/#')) {
+                    pendingSection.current = item.href.slice(2);
+                  }
+                  handleLinkClick();
+                }}
                 className={cn('text-lg font-medium rounded-md px-3 py-2 transition-colors hover:bg-primary/10',
                   (pathname === item.href || (pathname ==='/' && item.href === '/')) ? 'bg-accent text-accent-foreground' : ''
                 )}

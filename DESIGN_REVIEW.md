@@ -1,6 +1,6 @@
 # Chatzi Shekel redesign
 
-Branch: `codex/scroll-redesign`. This is a local redesign; it has not been deployed.
+Branch: `codex/scroll-redesign`. Production branch: `master`.
 
 The palette remains navy, blue, silver, and white, with the existing Playfair Display / PT Sans pairing. The hero centers the actual silver coins over the Kosel. The introduction pairs a sticky Beis Hamikdash image with the original message, followed by Rabbi Keller, the video, sources, endorsements, FAQs, and purchase panel. About and the Rebbe’s Message share the same visual language.
 

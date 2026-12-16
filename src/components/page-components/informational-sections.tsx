@@ -22,7 +22,7 @@ import { useState } from "react";
 
 function SourcesSection() {
   return (
-    <section id="sources" className="mb-12 scroll-mt-24">
+    <section id="sources" tabIndex={-1} className="mb-12">
       <Card className="knowledge-card" data-reveal>
         <CardHeader>
           <h2 className="font-headline text-3xl flex items-end  gap-3">
@@ -409,7 +409,7 @@ function FaqSection() {
   const displayedFaqs = showAll ? faqs : faqs.slice(0, 3);
 
   return (
-    <section id="faq" className="mb-12 scroll-mt-24">
+    <section id="faq" tabIndex={-1} className="mb-12">
       <Card className="knowledge-card" data-reveal>
         <CardHeader>
           <h2 className="font-headline text-3xl">
@@ -462,7 +462,7 @@ function FaqSection() {
 
 function ContactSection() {
   return (
-    <section id="questionnaire" className="mb-12 scroll-mt-24">
+    <section id="questionnaire" tabIndex={-1} className="mb-12">
       <Card className="knowledge-card" data-reveal>
         <CardHeader>
           <h2 className="font-headline text-3xl flex items-center gap-3">
@@ -499,7 +499,7 @@ function ContactSection() {
 
 function FinalCtaSection() {
   return (
-    <section id="final-cta" className="mb-12 scroll-mt-24">
+    <section id="final-cta" className="mb-12">
       <Card className="knowledge-card" data-reveal>
         <CardContent className="p-6">
           <div className="flex flex-col items-center gap-4 text-center">
