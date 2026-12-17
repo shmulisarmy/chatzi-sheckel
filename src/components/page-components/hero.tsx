@@ -24,10 +24,10 @@ export function Hero() {
           <div className="hero-coin" data-parallax="0.16">
             <Image src="/images/silver-coin-2.png" alt="The two sides of the silver Machatzis Hashekel coin, depicting the Menorah and Beis Hamikdash" width={720} height={560} priority sizes="(max-width: 760px) 90vw, 48vw" />
           </div>
-          <div className="coin-caption"><span>מחצית השקל</span><span>A tangible step.<br />An eternal connection.</span></div>
+          <div className="coin-caption" lang="he" dir="rtl">מחצית השקל</div>
         </div>
       </div>
-      <div className="site-width hero-footnote"><span>Rooted in Torah. Ready for tomorrow.</span><Link href="#our-purpose">The story behind the coin <ArrowDown size={15} /></Link></div>
+      <div className="site-width hero-footnote"><Link href="#our-purpose">The story behind the coin <ArrowDown size={15} /></Link></div>
     </section>
   );
 }

@@ -155,11 +155,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid #60a5fa; outline-offs
 .hero-object { min-width: 0; padding-top: 22px; }
 .hero-coin { transform: translate3d(0, var(--travel, 0px), 0); filter: drop-shadow(0 30px 28px #0008); }
 .hero-coin img { width: 100%; height: auto; }
-.coin-caption { display: flex; align-items: center; justify-content: space-between; margin-top: 32px; padding-inline: 15px; color: #dce2ec; }
-.coin-caption > span:first-child { font-family: Georgia, serif; font-size: 26px; }
-.coin-caption > span:last-child { padding-left: 22px; border-left: 1px solid #ffffff40; line-height: 1.65; font-size: 12px; }
-.hero-footnote { border-top: 1px solid #ffffff24; padding-block: 22px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #b8c4da; letter-spacing: .05em; }
-.hero-footnote a { display: flex; align-items: center; gap: 24px; min-height: 30px; }
+.coin-caption { text-align: center; margin-top: 32px; color: #dce2ec; font-family: Georgia, serif; font-size: 26px; }
+.hero-footnote { border-top: 1px solid #ffffff24; padding-block: 12px; display: flex; justify-content: center; font-size: 13px; color: #b8c4da; letter-spacing: .05em; }
+.hero-footnote a { display: flex; align-items: center; gap: 12px; min-height: 44px; }
 .purpose-section { background: var(--shekel-paper); }
 .purpose-layout { display: grid; grid-template-columns: .9fr 1fr; align-items: start; gap: clamp(48px, 8vw, 120px); }
 .purpose-visual { position: sticky; top: 130px; }
@@ -179,7 +177,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #60a5fa; outline-offs
 .guidance-heading .eyebrow { color: #245db8; margin-bottom: 18px; }
 .guidance-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
 .rabbi-heading { display: flex; align-items: center; gap: 24px; margin-bottom: 25px; }
-.rabbi-portrait { height: 110px; width: 94px; object-fit: cover; border-radius: 3px; }
+.rabbi-portrait { width: 96px; height: auto; aspect-ratio: 4 / 5; flex: none; object-fit: cover; object-position: center top; border-radius: 3px; }
 .rabbi-heading .eyebrow { color: #526078; font-size: 9px; margin-bottom: 9px; }
 .rabbi-heading h3, .rebbe-story h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 28px; letter-spacing: -.03em; }
 .rabbi-story > p { color: #526078; line-height: 1.85; margin-top: 16px; }
@@ -263,12 +261,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid #60a5fa; outline-offs
   .hero-landscape { inset: 25% -20% -5% 10%; opacity: .22; mask-image: linear-gradient(180deg, transparent, black 60%); }
   .hero-object { max-width: 480px; width: 100%; margin: auto; padding: 0; }
   .hero-coin img { max-height: 290px; object-fit: contain; }
-  .coin-caption { margin-top: 24px; padding: 0; }
-  .coin-caption > span:first-child { font-size: 21px; }
-  .coin-caption > span:last-child { font-size: 11px; padding-left: 14px; }
-  .hero-footnote { padding-block: 14px; gap: 12px; font-size: 11px; }
-  .hero-footnote > span { max-width: 125px; }
-  .hero-footnote a { max-width: 145px; gap: 10px; }
+  .coin-caption { margin-top: 20px; font-size: 21px; }
+  .hero-footnote { padding-block: 6px; }
   .purpose-layout, .guidance-grid, .knowledge-layout { grid-template-columns: 1fr; gap: 40px; }
   .purpose-visual { position: relative; top: auto; max-width: 480px; width: 100%; }
   .temple-photo { aspect-ratio: 5 / 4; }
@@ -278,10 +272,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid #60a5fa; outline-offs
   .purpose-chapter { padding-top: 24px; margin-top: 24px; }
   .guidance-heading { margin-bottom: 36px; }
   .guidance-heading .eyebrow { font-size: 9px; }
-  .rabbi-heading { gap: 17px; }
+  .rabbi-heading { gap: 18px; margin-bottom: 20px; }
   .rabbi-heading h3, .rebbe-story h3 { font-size: 26px; }
   .rabbi-heading .eyebrow { font-size: 9px; letter-spacing: .1em; }
-  .rabbi-portrait { width: 80px; height: 96px; }
+  .rabbi-portrait { width: 80px; }
   .knowledge-heading { margin-bottom: 36px; }
   .knowledge-layout { gap: 0; }
   .coin-sidebar { grid-row: 1; margin-bottom: 48px; }
